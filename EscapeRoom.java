@@ -83,6 +83,7 @@ public class EscapeRoom
       {
         System.out.println("Valid Commands: " + validCommands);
       }
+	// Used the conditional statements to return the replay, quit, or help command in case the 
     
 
      if (validInput.equals("right") || validInput.equals("r"))
@@ -115,7 +116,7 @@ public class EscapeRoom
       {
         score += game.pickupPrize();
       }
-
+	// if the player types p in the output it returns that the player picked up a prize
 
       if (validInput.equals("jump") || validInput.equals("jr"))
       {
@@ -140,8 +141,12 @@ public class EscapeRoom
         game.movePlayer(0, 120);
         game.isTrap(py, score);
         game.springTrap(py, score);
+		// Doubled the game.movePlayer coordinates in order for the user to jump left, right, down, or up in the game GUI
       }            
     }
+
+	// Arnesh created the conditional if-else if-else statements in order to get the command movements working
+	// Aarav created the .equals() method in order to compare the movements and return the coordinates of where the character is suppose to move
 
   
 

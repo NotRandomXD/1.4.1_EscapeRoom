@@ -11,7 +11,10 @@ import java.util.Scanner;
  * Create an escape room game where the player must navigate
  * to the other side of the screen in the fewest steps, while
  * avoiding obstacles and collecting prizes.
- */
+ **/
+
+public static int score = 0;
+
 public class EscapeRoom
 {
 
@@ -54,7 +57,6 @@ public class EscapeRoom
     int px = 0;
     int py = 0; 
     
-    int score = 0;
 
     Scanner in = new Scanner(System.in);
     String[] validCommands = { "right", "left", "up", "down", "r", "l", "u", "d",
@@ -66,10 +68,8 @@ public class EscapeRoom
   
     while (play)
     {
-      /* TODO: get all the commands working */
 	  /* Your code here */
      String validInput = UserInput.getValidInput(validCommands);
-     game.setTraps(5);
       
      if (validInput.equals("quit") || validInput.equals("q"))
       {
@@ -83,70 +83,66 @@ public class EscapeRoom
       {
         System.out.println("Valid Commands: " + validCommands);
       }
-	// Used the conditional statements to return the replay, quit, or help command in case the player wants to quit or restart the game or they need a list of the valid inputs
     
 
      if (validInput.equals("right") || validInput.equals("r"))
       {
         game.movePlayer(60, 0);
-        game.isTrap(py, score);
-        game.springTrap(py, score);
       }
       else if (validInput.equals("left") || validInput.equals("l"))
       {
         game.movePlayer(-60, 0);
-        game.isTrap(py, score);
-        game.springTrap(py, score);
       }
       else if (validInput.equals("up") || validInput.equals("u"))
       {
         game.movePlayer(0, -60);
-        game.isTrap(py, score);
-        game.springTrap(py, score);
       }
       else if (validInput.equals("down") || validInput.equals("d"))
       {
         game.movePlayer(0, 60);
-        game.isTrap(py, score);
-        game.springTrap(py, score);
       }
 
 
       if (validInput.equals("pickup") || validInput.equals("p"))
       {
-        score += game.pickupPrize();
+
+        if (game.springTrap(0, 0) > 0) {
+
+          System.out.println("Your score is: " + score);
+
+        }
+
+        if (game.pickupPrize() > 0) {
+
+          System.out.println("Your score is: " + score);
+        }
+
+        else {
+          score -= 5;
+          System.out.println("You LOST POINTS :(. Your new score is " + score);
+        }
+
+        
       }
-	// if the player types p in the output it returns that the player picked up a prize
+
 
       if (validInput.equals("jump") || validInput.equals("jr"))
       {
         game.movePlayer(120, 0);
-        game.isTrap(py, score);
-        game.springTrap(py, score);
       }
       else if (validInput.equals("jumpleft") || validInput.equals("jl"))
       {
         game.movePlayer(-120, 0);
-        game.isTrap(py, score);
-        game.springTrap(py, score);
       }
       else if (validInput.equals("jumpup") || validInput.equals("ju"))
       {
         game.movePlayer(0, -120);
-        game.isTrap(py, score);
-        game.springTrap(py, score);
       }
       else if (validInput.equals("jumpdown") || validInput.equals("jd"))
       {
         game.movePlayer(0, 120);
-        game.isTrap(py, score);
-        game.springTrap(py, score);
-		// Doubled the game.movePlayer coordinates in order for the user to jump left, right, down, or up in the game GUI
-      }            
+      }
     }
-
-	// Arnesh created the conditional if-else if-else statements in order to get the command movements working
-	// Aarav created the .equals() method in order to compare the movements and return the coordinates of where the character is suppose to move
 
   
 

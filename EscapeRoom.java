@@ -83,7 +83,7 @@ public class EscapeRoom
       {
         System.out.println("Valid Commands: " + validCommands);
       }
-	// Used the conditional statements to return the replay, quit, or help command in case the 
+	// Used the conditional statements to return the replay, quit, or help command in case the player wants to quit or restart the game or they need a list of the valid inputs
     
 
      if (validInput.equals("right") || validInput.equals("r"))
